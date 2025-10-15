@@ -1,0 +1,63 @@
+<?php
+    class Clientes{
+        private $conexion;
+
+        function __construct($conexion){
+            $this->conexion = $conexion;
+        }
+
+        function consulta(){
+            $con = "SELECT * FROM clientes ORDER BY nombre";
+            //$con = "SELECT * FROM ventas";
+            //ejecuto la consulta
+            $result = mysqli_query($this->conexion, $con);
+
+            //creo un vector
+            $vec = [];
+            //lleno el vector
+            while($row = mysqli_fetch_array($result)){
+                $vec[] = $row;
+            }
+
+            return $vec;
+        }
+/*
+        function eliminar($id) : array {
+            $del = "DELETE FROM ventas WHERE id_venta = $id";
+            mysqli_query($this->conexion, $del) or die('no se ejecuto delete');
+
+            $vec = [];
+            $vec['resultado'] = "OK";
+            $vec['mensaje'] = "Dato eliminado";
+
+            return $vec;
+        }
+*/
+        function insertar($params){
+            $ins = "INSERT INTO clientes(nombre, telefono, correo)
+                    VALUES('$params->nombre', '$params->telefono', '$params->correo')";
+            mysqli_query($this->conexion, $ins) or die('no se ejecuto insertar');
+
+            $vec = [];
+            $vec['resultado'] = "OK";
+            $vec['mensaje'] = "Dato registrado";
+
+            return $vec;
+        }
+/*
+        function editar($id, $params){
+            $upd = "UPDATE ventas SET id_cliente = $params->id_cliente, id_vendedor = $params->id_vendedor, 
+                           fecha_venta = '$params->fecha_venta', total = $params->total
+                    WHERE id_venta = $id";
+            mysqli_query($this->conexion, $upd) or die('no se ejecuto editado');
+
+            $vec = [];
+            $vec['resultado'] = "OK";
+            $vec['mensaje'] = "Dato editado";
+
+            return $vec;
+        }
+*/
+    }
+
+?>
